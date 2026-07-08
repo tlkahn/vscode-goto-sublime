@@ -1,0 +1,62 @@
+{
+  "name": "vscode-goto-sublime",
+  "displayName": "Goto Sublime",
+  "description": "Open the current file (at cursor) or project root in Sublime Text",
+  "version": "0.0.1",
+  "publisher": "toeinriver",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gotoSublime.openFile",
+        "title": "Open File in Sublime Text (at cursor)"
+      },
+      {
+        "command": "gotoSublime.openProjectRoot",
+        "title": "Open Project Root in Sublime Text"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "gotoSublime.openFile",
+        "key": "alt+o",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "gotoSublime.openProjectRoot",
+        "key": "alt+shift+o"
+      }
+    ],
+    "configuration": {
+      "title": "Goto Sublime",
+      "properties": {
+        "gotoSublime.path": {
+          "type": "string",
+          "default": "subl",
+          "description": "Path to the Sublime Text CLI (subl). Use an absolute path if VS Code cannot find it on PATH."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc --noEmit && esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --platform=node --format=cjs",
+    "watch": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --platform=node --format=cjs --watch",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.5.0"
+  }
+}
